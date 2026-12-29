@@ -161,7 +161,9 @@
   .eureka:is([data-view="table"], [data-view="list"]) .eureka__media-preview[width] { aspect-ratio: auto; } /* a preview with known proportions (a video's 16:9 picture) keeps them */
   /* Host cards (02 HTML-66i): the picture's box */
   .eureka .eureka__card { display: block; aspect-ratio: var(--eureka-media-ratio, 4 / 5); container-type: inline-size; }
-  .eureka .eureka__card:not(:defined) > * { display: block; inline-size: 100%; block-size: 100%; margin: 0; object-fit: contain; }
+  /* The children by name, never `> *`: `:defined` with a universal subject makes the browser restyle every element in the instance the
+     moment <eureka-browser> itself is defined (10 PERF-23). These are what media() writes; `:where()` adds no specificity. */
+  .eureka .eureka__card:not(:defined) > :where(img, picture, video, audio, .eureka__media-object, .eureka__media-animated, .eureka__file-placeholder) { display: block; inline-size: 100%; block-size: 100%; margin: 0; object-fit: contain; }
 
   /* Animated media (02 HTML-66b): still until played. Nothing here moves by itself; motion comes from the file, which should gate
      its own animation on prefers-reduced-motion, and from the user's explicit play. */
